@@ -1,4 +1,4 @@
-import { Component, Suspense, useEffect, useRef } from "react"
+import { Component, useEffect, useRef } from "react"
 import gsap from "gsap"
 import { ScrollTrigger } from "gsap/ScrollTrigger"
 import { profile } from "../data/profile"
@@ -64,9 +64,8 @@ export default function Hero() {
     })
 
     turn
-      .to(spin, { ry: -24, z: 4.7, s: 1.03, duration: 1, ease: "none" }, 0)
-      .to(spin, { ry: 26, z: 3.72, s: 1.085, duration: 1, ease: "none" }, 0.38)
-      .to(spin, { ry: 0, z: 6.4, s: 1, duration: 1, ease: "none" }, 0.86)
+      .to(spin, { ry: 180, z: 4.7, s: 1.04, duration: 0.5, ease: "none" }, 0)
+      .to(spin, { ry: 360, z: 6.4, s: 1, duration: 0.5, ease: "none" }, 0.5)
 
     const copy = gsap.timeline({
       scrollTrigger: {
@@ -167,7 +166,7 @@ export default function Hero() {
 
                     <div className="pointer-events-none absolute inset-0 flex items-start justify-between p-4 text-[9px] uppercase tracking-[0.2em] text-white/45">
                       <span>Head study / 001</span>
-                      <span>Scroll to turn</span>
+                      <span>Scroll to turn · 360°</span>
                     </div>
 
                     <div className="pointer-events-none absolute inset-x-0 bottom-0 flex items-end justify-between p-4">

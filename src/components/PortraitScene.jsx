@@ -92,11 +92,20 @@ export default function PortraitStage({ spinRef, pointerRef, reduced = false }) 
     echo.scale.setScalar(1.14)
     group.add(echo)
 
-    const portrait = new THREE.Mesh(
-      new THREE.PlaneGeometry(2, 2),
-      new THREE.MeshBasicMaterial({ map: texture, toneMapped: false })
+    const edgeMaterial = new THREE.MeshBasicMaterial({ color: 0x0b0a12, toneMapped: false })
+    const backMaterial = new THREE.MeshBasicMaterial({ color: 0x151221, toneMapped: false })
+    const card = new THREE.Mesh(
+      new THREE.BoxGeometry(2, 2, 0.06),
+      [
+        edgeMaterial,
+        edgeMaterial,
+        edgeMaterial,
+        edgeMaterial,
+        new THREE.MeshBasicMaterial({ map: texture, toneMapped: false }),
+        backMaterial,
+      ]
     )
-    group.add(portrait)
+    group.add(card)
 
     const ring = new THREE.Mesh(
       new THREE.TorusGeometry(2.02, 0.0035, 8, 160),
@@ -181,12 +190,12 @@ export default function PortraitStage({ spinRef, pointerRef, reduced = false }) 
       pointer.y += (pointer.ty - pointer.y) * 0.055
 
       if (!reduced) {
-        portrait.rotation.y = spin.ry + Math.sin(t * 0.32) * 0.012
-        portrait.rotation.x = spin.rx + Math.sin(t * 0.23) * 0.008
-        portrait.position.y = Math.sin(t * 0.5) * 0.03 + pointer.y * 0.045
-        portrait.position.x = pointer.x * 0.04
-        portrait.scale.setScalar(spin.s)
-        echo.position.x = -spin.ry * 0.22
+        card.rotation.y = THREE.MathUtils.degToRad(spin.ry) + Math.sin(t * 0.32) * 0.012
+        card.rotation.x = spin.rx + Math.sin(t * 0.23) * 0.008
+        card.position.y = Math.sin(t * 0.5) * 0.03 + pointer.y * 0.045
+        card.position.x = pointer.x * 0.04
+        card.scale.setScalar(spin.s)
+        echo.position.x = Math.sin((spin.ry * Math.PI) / 180) * 0.35
         echo.position.y = Math.sin(t * 0.4) * 0.025
         dust.rotation.y = t * 0.022
         halo.position.x = pointer.x * 0.5
